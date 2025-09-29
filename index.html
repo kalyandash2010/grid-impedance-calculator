@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grid Impedance Calculator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f2f2f7 0%, #e5e5ea 100%);
+            color: #000;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background-color: #ffffff;
+            border-radius: 20px;
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.1),
+                0 1px 3px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #007AFF 0%, #5856D6 100%);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        h1 {
+            margin-bottom: 10px;
+            font-size: 2.2rem;
+            font-weight: 700;
+        }
+        
+        .description {
+            font-size: 1rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+            font-weight: 400;
+        }
+        
+        .creator-section {
+            background-color: #f2f2f7;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 1px solid #e5e5ea;
+        }
+        
+        .creator-info {
+            text-align: center;
+        }
+        
+        .creator-name {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #000;
+        }
+        
+        .creator-title {
+            color: #8e8e93;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .creator-contact {
+            color: #007AFF;
+            font-size: 0.9rem;
+        }
+        
+        .creator-icon {
+            font-size: 2rem;
+            color: #007AFF;
+        }
+        
+        .calculator {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            padding: 0;
+        }
+        
+        @media (max-width: 768px) {
+            .calculator {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .input-section, .output-section {
+            padding: 25px;
+        }
+        
+        .input-section {
+            background-color: #f2f2f7;
+            border-right: 1px solid #e5e5ea;
+        }
+        
+        .output-section {
+            background-color: #ffffff;
+        }
+        
+        .section-title {
+            color: #000;
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #000;
+            font-size: 0.95rem;
+        }
+        
+        input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e5e5ea;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background-color: #ffffff;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #007AFF;
+            box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.1);
+        }
+        
+        button {
+            background: linear-gradient(to right, #007AFF, #5856D6);
+            color: white;
+            border: none;
+            padding: 16px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 17px;
+            font-weight: 600;
+            width: 100%;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(0, 122, 255, 0.3);
+        }
+        
+        .results-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .result-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .result-box {
+            background-color: #f2f2f7;
+            border-radius: 14px;
+            padding: 18px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #e5e5ea;
+        }
+        
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .result-title {
+            font-size: 0.9rem;
+            color: #8e8e93;
+            font-weight: 600;
+        }
+        
+        .result-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #000;
+            word-break: break-all;
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+        }
+        
+        .copy-btn {
+            background: #ffffff;
+            border: 1px solid #e5e5ea;
+            border-radius: 8px;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            color: #8e8e93;
+            transition: all 0.2s ease;
+            font-size: 1rem;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        
+        .copy-btn:hover {
+            background: #007AFF;
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        .instructions {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #fff3cd;
+            border-radius: 14px;
+            border-left: 4px solid #ffc107;
+        }
+        
+        .instructions h3 {
+            color: #856404;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+        
+        .instructions p {
+            margin-bottom: 8px;
+            color: #856404;
+            font-size: 0.9rem;
+        }
+        
+        .formula-box {
+            margin-top: 20px;
+            padding: 20px;
+            background-color: #f2f2f7;
+            border-radius: 14px;
+            border-left: 4px solid #34c759;
+        }
+        
+        .formula-box h3 {
+            color: #1d6629;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+        
+        .formula {
+            font-family: 'Courier New', monospace;
+            background-color: #ffffff;
+            padding: 10px;
+            border-radius: 8px;
+            margin: 8px 0;
+            font-size: 0.9rem;
+            border: 1px solid #e5e5ea;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #f2f2f7;
+            color: #8e8e93;
+            font-size: 0.9rem;
+            border-top: 1px solid #e5e5ea;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 10px;
+        }
+        
+        .footer-links a {
+            color: #007AFF;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .footer-links a:hover {
+            color: #5856D6;
+        }
+        
+        .result-section-title {
+            font-size: 1rem;
+            color: #8e8e93;
+            margin-bottom: 10px;
+            font-weight: 600;
+            text-align: center;
+            background-color: #f8f9fa;
+            padding: 8px;
+            border-radius: 8px;
+        }
+        
+        .ios-divider {
+            height: 1px;
+            background-color: #e5e5ea;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Grid Impedance Calculator</h1>
+            <p class="description">Calculate grid impedance based on SCR and X/R inputs</p>
+        </header>
+        
+        <div class="creator-section">
+            <div class="creator-icon">
+                <i class="fas fa-user-engineering"></i>
+            </div>
+            <div class="creator-info">
+                <div class="creator-name">Kalyan Dash</div>
+                <div class="creator-title">Power System Engineer</div>
+                <div class="creator-contact">kalyandash2010@gmail.com</div>
+            </div>
+        </div>
+        
+        <div class="calculator">
+            <div class="input-section">
+                <h2 class="section-title">Input Parameters</h2>
+                <div class="form-group">
+                    <label for="scr">Short Circuit Ratio (SCR)</label>
+                    <input type="number" id="scr" step="0.01" placeholder="Enter SCR value" value="10">
+                </div>
+                
+                <div class="form-group">
+                    <label for="xr">X/R Ratio</label>
+                    <input type="number" id="xr" step="0.01" placeholder="Enter X/R value" value="10">
+                </div>
+                
+                <div class="form-group">
+                    <label for="voltage">Base Voltage (kV)</label>
+                    <input type="number" id="voltage" step="0.1" placeholder="Enter base voltage" value="132">
+                </div>
+                
+                <div class="form-group">
+                    <label for="mva">Base MVA</label>
+                    <input type="number" id="mva" step="0.1" placeholder="Enter base MVA" value="100">
+                </div>
+                
+                <div class="form-group">
+                    <label for="frequency">Frequency (Hz)</label>
+                    <input type="number" id="frequency" step="0.1" placeholder="Enter frequency" value="60">
+                </div>
+                
+                <button id="calculate-btn">
+                    <i class="fas fa-calculator"></i> Calculate Impedance
+                </button>
+            </div>
+            
+            <div class="output-section">
+                <h2 class="section-title">Results</h2>
+                
+                <div class="results-container">
+                    <div class="result-section-title">Actual Values</div>
+                    
+                    <div class="result-row">
+                        <div class="result-box">
+                            <div class="result-header">
+                                <div class="result-title">R (Ω)</div>
+                                <div class="copy-btn" data-target="resistance-actual">
+                                    <i class="fas fa-copy"></i>
+                                </div>
+                            </div>
+                            <div class="result-value" id="resistance-actual">-</div>
+                        </div>
+                        
+                        <div class="result-box">
+                            <div class="result-header">
+                                <div class="result-title">Rpu</div>
+                                <div class="copy-btn" data-target="resistance-pu">
+                                    <i class="fas fa-copy"></i>
+                                </div>
+                            </div>
+                            <div class="result-value" id="resistance-pu">-</div>
+                        </div>
+                    </div>
+                    
+                    <div class="result-row">
+                        <div class="result-box">
+                            <div class="result-header">
+                                <div class="result-title">L (H)</div>
+                                <div class="copy-btn" data-target="inductance">
+                                    <i class="fas fa-copy"></i>
+                                </div>
+                            </div>
+                            <div class="result-value" id="inductance">-</div>
+                        </div>
+                        
+                        <div class="result-box">
+                            <div class="result-header">
+                                <div class="result-title">Lpu</div>
+                                <div class="copy-btn" data-target="inductance-pu">
+                                    <i class="fas fa-copy"></i>
+                                </div>
+                            </div>
+                            <div class="result-value" id="inductance-pu">-</div>
+                        </div>
+                    </div>
+                    
+                    <div class="result-row">
+                        <div class="result-box">
+                            <div class="result-header">
+                                <div class="result-title">X (Ω)</div>
+                                <div class="copy-btn" data-target="reactance-actual">
+                                    <i class="fas fa-copy"></i>
+                                </div>
+                            </div>
+                            <div class="result-value" id="reactance-actual">-</div>
+                        </div>
+                        
+                        <div class="result-box">
+                            <div class="result-header">
+                                <div class="result-title">Xpu</div>
+                                <div class="copy-btn" data-target="reactance-pu">
+                                    <i class="fas fa-copy"></i>
+                                </div>
+                            </div>
+                            <div class="result-value" id="reactance-pu">-</div>
+                        </div>
+                    </div>
+                    
+                    <div class="result-row">
+                        <div class="result-box">
+                            <div class="result-header">
+                                <div class="result-title">Z (Ω)</div>
+                                <div class="copy-btn" data-target="impedance-actual">
+                                    <i class="fas fa-copy"></i>
+                                </div>
+                            </div>
+                            <div class="result-value" id="impedance-actual">-</div>
+                        </div>
+                        
+                        <div class="result-box">
+                            <div class="result-header">
+                                <div class="result-title">Zpu</div>
+                                <div class="copy-btn" data-target="impedance-pu">
+                                    <i class="fas fa-copy"></i>
+                                </div>
+                            </div>
+                            <div class="result-value" id="impedance-pu">-</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ios-divider"></div>
+                
+                <div class="formula-box">
+                    <h3><i class="fas fa-calculator"></i> Calculation Formulas</h3>
+                    <div class="formula">Zpu = 1 / SCR</div>
+                    <div class="formula">Rpu = Zpu / √(1 + (X/R)²)</div>
+                    <div class="formula">Xpu = (X/R) * Rpu</div>
+                    <div class="formula">Z_base = V_base² / S_base</div>
+                    <div class="formula">Z_actual = Zpu * Z_base</div>
+                    <div class="formula">L = X_actual / (2πf)</div>
+                    <div class="formula">Lpu = Xpu</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="instructions">
+            <h3><i class="fas fa-info-circle"></i> Instructions:</h3>
+            <p>1. Enter the Short Circuit Ratio (SCR) - typically between 1 and 50</p>
+            <p>2. Enter the X/R Ratio - typically between 1 and 20</p>
+            <p>3. Enter base voltage, MVA, and frequency for actual impedance values</p>
+            <p>4. Click "Calculate Impedance" to get results</p>
+            <p>5. Use the copy icons to copy any result value</p>
+        </div>
+        
+        <footer>
+            <p>Grid Impedance Calculator &copy; 2023 | Created by Kalyan Dash, Power System Engineer</p>
+            <div class="footer-links">
+                <a href="mailto:kalyandash2010@gmail.com"><i class="fas fa-envelope"></i> Contact</a>
+                <a href="#"><i class="fas fa-share-alt"></i> Share Calculator</a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        document.getElementById('calculate-btn').addEventListener('click', calculateImpedance);
+        
+        // Add copy functionality to all copy buttons
+        document.querySelectorAll('.copy-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const targetId = this.getAttribute('data-target');
+                const resultElement = document.getElementById(targetId);
+                const textToCopy = resultElement.textContent;
+                
+                navigator.clipboard.writeText(textToCopy).then(() => {
+                    // Visual feedback
+                    const originalIcon = this.innerHTML;
+                    this.innerHTML = '<i class="fas fa-check"></i>';
+                    this.style.background = '#34c759';
+                    this.style.color = 'white';
+                    
+                    setTimeout(() => {
+                        this.innerHTML = originalIcon;
+                        this.style.background = '#ffffff';
+                        this.style.color = '#8e8e93';
+                    }, 1500);
+                });
+            });
+        });
+        
+        function calculateImpedance() {
+            // Get input values
+            const scr = parseFloat(document.getElementById('scr').value);
+            const xr = parseFloat(document.getElementById('xr').value);
+            const voltage = parseFloat(document.getElementById('voltage').value);
+            const mva = parseFloat(document.getElementById('mva').value);
+            const frequency = parseFloat(document.getElementById('frequency').value);
+            
+            // Validate inputs
+            if (isNaN(scr) || isNaN(xr) || scr <= 0 || xr <= 0 || 
+                isNaN(voltage) || voltage <= 0 || isNaN(mva) || mva <= 0 ||
+                isNaN(frequency) || frequency <= 0) {
+                alert('Please enter valid positive numbers for all fields');
+                return;
+            }
+            
+            // Calculate impedance in per unit
+            const z_pu = 1 / scr;
+            
+            // Calculate resistance and reactance in per unit
+            const r_pu = z_pu / Math.sqrt(1 + Math.pow(xr, 2));
+            const x_pu = xr * r_pu;
+            
+            // Convert to actual values
+            const z_base = Math.pow(voltage, 2) / mva;
+            const z_actual = (z_pu * z_base).toFixed(6);
+            const r_actual = (r_pu * z_base).toFixed(6);
+            const x_actual = (x_pu * z_base).toFixed(6);
+            
+            // Calculate inductance
+            const inductance = (x_actual / (2 * Math.PI * frequency)).toFixed(6);
+            
+            // Display per unit results
+            document.getElementById('impedance-pu').textContent = z_pu.toFixed(6);
+            document.getElementById('resistance-pu').textContent = r_pu.toFixed(6);
+            document.getElementById('reactance-pu').textContent = x_pu.toFixed(6);
+            document.getElementById('inductance-pu').textContent = x_pu.toFixed(6);
+            
+            // Display actual values
+            document.getElementById('impedance-actual').textContent = z_actual;
+            document.getElementById('resistance-actual').textContent = r_actual;
+            document.getElementById('reactance-actual').textContent = x_actual;
+            document.getElementById('inductance').textContent = inductance;
+        }
+        
+        // Calculate on page load with default values
+        window.addEventListener('load', calculateImpedance);
+    </script>
+</body>
+</html>
